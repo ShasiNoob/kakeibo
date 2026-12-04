@@ -10,22 +10,20 @@ const state = {
 };
 
 const THEMES = [
-  { id: 'amber', name: 'アンバー', color: '#D4A15C', chart: '#D4A15C', author: 'ShasiNoob', bg: '#F5F3EE', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #1A1F2B 0%, #2B3548 100%)', heroAccent: '#EFCB92' },
-  { id: 'sakura', name: 'さくら', color: '#E58AA5', chart: '#E58AA5', author: 'ShasiNoob', bg: '#FBF3F5', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #3A1F2B 0%, #5A2E40 100%)', heroAccent: '#F5C3D3' },
-  { id: 'sunset', name: 'サンセット', color: '#F09A5C', chart: '#F09A5C', author: 'ShasiNoob', bg: '#FBF4EC', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #38220F 0%, #6B3418 100%)', heroAccent: '#FBD3AE' },
-  { id: 'ruby', name: 'ルビー', color: '#E07A72', chart: '#E07A72', author: 'ShasiNoob', bg: '#FAF3F2', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #331416 0%, #5E1F1F 100%)', heroAccent: '#F6C6C1' },
-  { id: 'ocean', name: 'オーシャン', color: '#7FA8DC', chart: '#7FA8DC', author: 'ShasiNoob', bg: '#F0F4F9', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #14283F 0%, #1F4A73 100%)', heroAccent: '#BCD6F7' },
-  { id: 'aqua', name: 'アクア', color: '#63C3D6', chart: '#63C3D6', author: 'ShasiNoob', bg: '#EFF7F8', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #12333D 0%, #1C5568 100%)', heroAccent: '#BFEBF5' },
-  { id: 'forest', name: 'フォレスト', color: '#6FBFA0', chart: '#6FBFA0', author: 'ShasiNoob', bg: '#F1F6F2', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #16281E 0%, #24513A 100%)', heroAccent: '#BEE8D4' },
-  { id: 'grape', name: 'グレープ', color: '#B79FD4', chart: '#B79FD4', author: 'ShasiNoob', bg: '#F5F2FA', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #271B40 0%, #463070 100%)', heroAccent: '#DCCFF5' },
-  { id: 'indigo', name: 'インディゴ', color: '#8B8FE0', chart: '#8B8FE0', author: 'ShasiNoob', bg: '#F1F2FA', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #1B1E42 0%, #34377A 100%)', heroAccent: '#CFCFF7' },
-  { id: 'mono', name: 'モノ', color: '#A8AEB8', chart: '#A8AEB8', author: 'ShasiNoob', bg: '#F4F4F5', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #1C1C1E 0%, #333336 100%)', heroAccent: '#D8DCE1' },
-,
-  { id: 'flstudio', name: 'FLスタジオ風', color: '#FF8C1A', chart: '#FF8C1A', author: 'ShasiNoob', bg: '#232528', cardBg: '#2E3033', hero: 'linear-gradient(180deg, #3A3C40 0%, #26272A 100%)', heroAccent: '#FFB35C' },
-  { id: 'switch', name: 'Switch風', color: '#E60012', chart: '#E60012', author: 'ShasiNoob', bg: '#F2F2F2', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #E60012 0%, #B8000D 100%)', heroAccent: '#FFFFFF' },
-  { id: 'iosglass', name: 'iOSガラス風', color: '#0A84FF', chart: '#0A84FF', author: 'ShasiNoob', bg: '#EDF1F6', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, rgba(90,140,220,0.85) 0%, rgba(170,120,220,0.85) 100%)', heroAccent: '#FFFFFF' },
-,
-  { id: 'iosglass2', name: 'iOSガラス v2', color: '#7FB5FF', chart: '#5EB1FF', author: 'ShasiNoob', bg: '#DCE9F8', cardBg: 'rgba(255,255,255,0.55)', hero: 'linear-gradient(135deg, rgba(70,130,230,0.75) 0%, rgba(160,110,230,0.70) 100%)', heroAccent: '#FFFFFF' },
+  { id: 'amber', name: 'アンバー', color: '#D4A15C', chart: '#D4A15C', bg: '#F5F3EE', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #1A1F2B 0%, #2B3548 100%)', heroAccent: '#EFCB92' },
+  { id: 'sakura', name: 'さくら', color: '#E58AA5', chart: '#E58AA5', bg: '#FBF3F5', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #3A1F2B 0%, #5A2E40 100%)', heroAccent: '#F5C3D3' },
+  { id: 'sunset', name: 'サンセット', color: '#F09A5C', chart: '#F09A5C', bg: '#FBF4EC', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #38220F 0%, #6B3418 100%)', heroAccent: '#FBD3AE' },
+  { id: 'ruby', name: 'ルビー', color: '#E07A72', chart: '#E07A72', bg: '#FAF3F2', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #331416 0%, #5E1F1F 100%)', heroAccent: '#F6C6C1' },
+  { id: 'ocean', name: 'オーシャン', color: '#7FA8DC', chart: '#7FA8DC', bg: '#F0F4F9', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #14283F 0%, #1F4A73 100%)', heroAccent: '#BCD6F7' },
+  { id: 'aqua', name: 'アクア', color: '#63C3D6', chart: '#63C3D6', bg: '#EFF7F8', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #12333D 0%, #1C5568 100%)', heroAccent: '#BFEBF5' },
+  { id: 'forest', name: 'フォレスト', color: '#6FBFA0', chart: '#6FBFA0', bg: '#F1F6F2', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #16281E 0%, #24513A 100%)', heroAccent: '#BEE8D4' },
+  { id: 'grape', name: 'グレープ', color: '#B79FD4', chart: '#B79FD4', bg: '#F5F2FA', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #271B40 0%, #463070 100%)', heroAccent: '#DCCFF5' },
+  { id: 'indigo', name: 'インディゴ', color: '#8B8FE0', chart: '#8B8FE0', bg: '#F1F2FA', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #1B1E42 0%, #34377A 100%)', heroAccent: '#CFCFF7' },
+  { id: 'mono', name: 'モノ', color: '#A8AEB8', chart: '#A8AEB8', bg: '#F4F4F5', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #1C1C1E 0%, #333336 100%)', heroAccent: '#D8DCE1' },
+  { id: 'flstudio', name: 'FLスタジオ風', color: '#FF8C1A', chart: '#FF8C1A', bg: '#232528', cardBg: '#2E3033', hero: 'linear-gradient(180deg, #3A3C40 0%, #26272A 100%)', heroAccent: '#FFB35C' },
+  { id: 'switch', name: 'Switch風', color: '#E60012', chart: '#E60012', bg: '#F2F2F2', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #E60012 0%, #B8000D 100%)', heroAccent: '#FFFFFF' },
+  { id: 'iosglass', name: 'iOSガラス風', color: '#0A84FF', chart: '#0A84FF', bg: '#EDF1F6', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, rgba(90,140,220,0.85) 0%, rgba(170,120,220,0.85) 100%)', heroAccent: '#FFFFFF' },
+  { id: 'iosglass2', name: 'iOSガラス v2', color: '#7FB5FF', chart: '#5EB1FF', bg: '#DCE9F8', cardBg: 'rgba(255,255,255,0.55)', hero: 'linear-gradient(135deg, rgba(70,130,230,0.75) 0%, rgba(160,110,230,0.70) 100%)', heroAccent: '#FFFFFF' },
 ];
 
 const yen = (n) => '¥' + Math.round(n).toLocaleString('ja-JP');
@@ -91,7 +89,9 @@ function applyTheme(themeId) {
 }
 
 function themeChartColor() {
-  return (THEMES.find((t) => t.id === state.theme) || THEMES[0]).chart;
+  // find() は配列の空きスロットでもコールバックを呼ぶ(undefinedが渡る)ので、
+  // 空きスロット混入時に後続テーマで TypeError にならないよう null チェックする
+  return (THEMES.find((t) => t && t.id === state.theme) || THEMES[0]).chart;
 }
 
 function setTab(tab) {
@@ -381,9 +381,19 @@ async function runPostRenderCharts() {
       running += s.incomeTotal - s.expenseTotal;
       assetVals.push(running);
     }
-    if (incomeCanvas) Charts.drawBarChart(incomeCanvas, labels, incomeVals, { color: '#6FAE9C' });
-    if (expenseCanvas) Charts.drawBarChart(expenseCanvas, labels, expenseVals, { color: themeChartColor() });
-    if (assetsCanvas) Charts.drawLineChart(assetsCanvas, labels, assetVals, { color: '#8FB3D9' });
+    // 1つのグラフの失敗で後続のグラフまで描かれなくならないよう、個別に守る
+    if (incomeCanvas) {
+      try { Charts.drawBarChart(incomeCanvas, labels, incomeVals, { color: '#6FAE9C' }); }
+      catch (e) { console.error('income chart failed', e); }
+    }
+    if (expenseCanvas) {
+      try { Charts.drawBarChart(expenseCanvas, labels, expenseVals, { color: themeChartColor() }); }
+      catch (e) { console.error('expense chart failed', e); }
+    }
+    if (assetsCanvas) {
+      try { Charts.drawLineChart(assetsCanvas, labels, assetVals, { color: '#8FB3D9' }); }
+      catch (e) { console.error('assets chart failed', e); }
+    }
   }
 
   const catCanvas = document.getElementById('chart-category-modal');
@@ -612,7 +622,7 @@ async function renderSettings() {
               <div class="tp-tile" style="background:${t.cardBg}"><div class="tp-tile-label">収入</div><div class="tp-tile-bar" style="background:${t.color}"></div></div>
               <div class="tp-tile" style="background:${t.cardBg}"><div class="tp-tile-label">支出</div><div class="tp-tile-bar" style="background:${t.color};opacity:0.45"></div></div>
             </div>
-            <div class="tp-name"><span>${t.name}<span class="tp-author">by ${t.author || 'unknown'}</span></span>${state.theme === t.id ? '<span class="tp-check">使用中</span>' : ''}</div>
+            <div class="tp-name"><span>${t.name}</span>${state.theme === t.id ? '<span class="tp-check">使用中</span>' : ''}</div>
           </button>`).join('')}
         </div>
         <div class="hint">テーマを選ぶと背景・カード・ボタン・グラフの色合いがまとめて変わります。</div>
@@ -730,8 +740,6 @@ async function renderSettings() {
         <button class="btn btn-danger btn-block" id="delete-all">すべてのデータを削除</button>
       </div>
     </section>
-
-    <div class="app-credit">家計簿 v11<br>Made by ShasiNoob<br><span>Theme system inspired by REAPER</span></div>
   `;
 }
 
