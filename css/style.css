@@ -608,3 +608,9 @@ html[data-theme="iosglass2"] .inline-form input {
   backdrop-filter: var(--card-blur);
   -webkit-backdrop-filter: var(--card-blur);
 }
+
+
+/* ---- v11: クレジット ---- */
+.tp-author { display: block; font-size: 10px; font-weight: 400; color: var(--text-faint); margin-top: 1px; }
+.app-credit { text-align: center; color: var(--text-faint); font-size: 11px; line-height: 1.8; padding: 20px 0 8px; }
+.app-credit span { font-size: 10px; }
