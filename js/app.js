@@ -24,6 +24,8 @@ const THEMES = [
   { id: 'flstudio', name: 'FLスタジオ風', color: '#FF8C1A', chart: '#FF8C1A', bg: '#232528', cardBg: '#2E3033', hero: 'linear-gradient(180deg, #3A3C40 0%, #26272A 100%)', heroAccent: '#FFB35C' },
   { id: 'switch', name: 'Switch風', color: '#E60012', chart: '#E60012', bg: '#F2F2F2', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #E60012 0%, #B8000D 100%)', heroAccent: '#FFFFFF' },
   { id: 'iosglass', name: 'iOSガラス風', color: '#0A84FF', chart: '#0A84FF', bg: '#EDF1F6', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, rgba(90,140,220,0.85) 0%, rgba(170,120,220,0.85) 100%)', heroAccent: '#FFFFFF' },
+,
+  { id: 'iosglass2', name: 'iOSガラス v2', color: '#7FB5FF', chart: '#5EB1FF', bg: '#DCE9F8', cardBg: 'rgba(255,255,255,0.55)', hero: 'linear-gradient(135deg, rgba(70,130,230,0.75) 0%, rgba(160,110,230,0.70) 100%)', heroAccent: '#FFFFFF' },
 ];
 
 const yen = (n) => '¥' + Math.round(n).toLocaleString('ja-JP');
