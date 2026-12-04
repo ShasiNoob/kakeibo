@@ -20,11 +20,9 @@ const THEMES = [
   { id: 'grape', name: 'グレープ', color: '#B79FD4', chart: '#B79FD4', author: 'ShasiNoob', bg: '#F5F2FA', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #271B40 0%, #463070 100%)', heroAccent: '#DCCFF5' },
   { id: 'indigo', name: 'インディゴ', color: '#8B8FE0', chart: '#8B8FE0', author: 'ShasiNoob', bg: '#F1F2FA', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #1B1E42 0%, #34377A 100%)', heroAccent: '#CFCFF7' },
   { id: 'mono', name: 'モノ', color: '#A8AEB8', chart: '#A8AEB8', author: 'ShasiNoob', bg: '#F4F4F5', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #1C1C1E 0%, #333336 100%)', heroAccent: '#D8DCE1' },
-,
   { id: 'flstudio', name: 'FLスタジオ風', color: '#FF8C1A', chart: '#FF8C1A', author: 'ShasiNoob', bg: '#232528', cardBg: '#2E3033', hero: 'linear-gradient(180deg, #3A3C40 0%, #26272A 100%)', heroAccent: '#FFB35C' },
   { id: 'switch', name: 'Switch風', color: '#E60012', chart: '#E60012', author: 'ShasiNoob', bg: '#F2F2F2', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #E60012 0%, #B8000D 100%)', heroAccent: '#FFFFFF' },
   { id: 'iosglass', name: 'iOSガラス風', color: '#0A84FF', chart: '#0A84FF', author: 'ShasiNoob', bg: '#EDF1F6', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, rgba(90,140,220,0.85) 0%, rgba(170,120,220,0.85) 100%)', heroAccent: '#FFFFFF' },
-,
   { id: 'iosglass2', name: 'iOSガラス v2', color: '#7FB5FF', chart: '#5EB1FF', author: 'ShasiNoob', bg: '#DCE9F8', cardBg: 'rgba(255,255,255,0.55)', hero: 'linear-gradient(135deg, rgba(70,130,230,0.75) 0%, rgba(160,110,230,0.70) 100%)', heroAccent: '#FFFFFF' },
 ];
 
@@ -91,7 +89,9 @@ function applyTheme(themeId) {
 }
 
 function themeChartColor() {
-  return (THEMES.find((t) => t.id === state.theme) || THEMES[0]).chart;
+  // find() は配列の空きスロットでもコールバックを呼ぶ(undefinedが渡る)ので、
+  // 空きスロット混入時に後続テーマで TypeError にならないよう null チェックする
+  return (THEMES.find((t) => t && t.id === state.theme) || THEMES[0]).chart;
 }
 
 function setTab(tab) {
@@ -381,9 +381,19 @@ async function runPostRenderCharts() {
       running += s.incomeTotal - s.expenseTotal;
       assetVals.push(running);
     }
-    if (incomeCanvas) Charts.drawBarChart(incomeCanvas, labels, incomeVals, { color: '#6FAE9C' });
-    if (expenseCanvas) Charts.drawBarChart(expenseCanvas, labels, expenseVals, { color: themeChartColor() });
-    if (assetsCanvas) Charts.drawLineChart(assetsCanvas, labels, assetVals, { color: '#8FB3D9' });
+    // 1つのグラフの失敗で後続のグラフまで描かれなくならないよう、個別に守る
+    if (incomeCanvas) {
+      try { Charts.drawBarChart(incomeCanvas, labels, incomeVals, { color: '#6FAE9C' }); }
+      catch (e) { console.error('income chart failed', e); }
+    }
+    if (expenseCanvas) {
+      try { Charts.drawBarChart(expenseCanvas, labels, expenseVals, { color: themeChartColor() }); }
+      catch (e) { console.error('expense chart failed', e); }
+    }
+    if (assetsCanvas) {
+      try { Charts.drawLineChart(assetsCanvas, labels, assetVals, { color: '#8FB3D9' }); }
+      catch (e) { console.error('assets chart failed', e); }
+    }
   }
 
   const catCanvas = document.getElementById('chart-category-modal');
