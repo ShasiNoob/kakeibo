@@ -1,6 +1,6 @@
 // service-worker.js — オフラインでも基本機能が使えるようにするキャッシュ戦略
 // バージョンを上げると古いキャッシュが破棄され、新しいファイルに更新される。
-const CACHE_VERSION = 'kakeibo-v8';
+const CACHE_VERSION = 'kakeibo-v9';
 
 const APP_SHELL = [
   './',
@@ -42,6 +42,21 @@ self.addEventListener('fetch', (event) => {
         caches.open(CACHE_VERSION).then((cache) => cache.put(req, res.clone()));
         return res;
       }).catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
+  // Scripts/styles: network-first so app updates reach the client on the
+  // next launch (cache-first here made theme updates appear "not reflected").
+  const dest = req.destination;
+  if (dest === 'script' || dest === 'style') {
+    event.respondWith(
+      fetch(req).then((res) => {
+        if (res.ok && new URL(req.url).origin === self.location.origin) {
+          caches.open(CACHE_VERSION).then((cache) => cache.put(req, res.clone()));
+        }
+        return res;
+      }).catch(() => caches.match(req))
     );
     return;
   }
