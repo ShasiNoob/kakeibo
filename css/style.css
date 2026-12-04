@@ -13,6 +13,12 @@
   --nav-bg: rgba(255,255,255,0.92);
   --hero-grad: linear-gradient(135deg, #1A1F2B 0%, #2B3548 100%);
   --shadow: 0 1px 2px rgba(20,20,20,0.06), 0 4px 14px rgba(20,20,20,0.05);
+  --font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --r-hero: 20px;
+  --r-card: 14px;
+  --r-btn: 12px;
+  --card-blur: none;
+  --bg-image: none;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -39,9 +45,10 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--bg-image);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  font-family: var(--font);
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
 }
@@ -66,7 +73,7 @@ html, body {
 
 .hero-card {
   background: var(--hero-grad);
-  border-radius: 20px;
+  border-radius: var(--r-hero);
   padding: 24px 20px;
   color: #F2EFE8;
   margin-bottom: 16px;
@@ -102,9 +109,11 @@ html, body {
 .stat-tile {
   background: var(--card);
   border: 1px solid var(--card-border);
-  border-radius: 14px;
+  border-radius: var(--r-card);
   padding: 12px 14px;
   box-shadow: var(--shadow);
+  backdrop-filter: var(--card-blur);
+  -webkit-backdrop-filter: var(--card-blur);
 }
 .stat-label { font-size: 12px; color: var(--text-dim); margin-bottom: 4px; }
 .stat-value { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -125,7 +134,7 @@ html, body {
 
 .btn {
   border: none;
-  border-radius: 12px;
+  border-radius: var(--r-btn);
   padding: 13px 16px;
   font-size: 15px;
   font-weight: 600;
@@ -151,7 +160,7 @@ html, body {
   width: 100%;
   background: var(--card);
   border: 1px solid var(--card-border);
-  border-radius: 12px;
+  border-radius: var(--r-card);
   padding: 14px 16px;
   font-size: 14px;
   color: var(--text);
@@ -165,7 +174,7 @@ html, body {
   gap: 12px;
   background: var(--card);
   border: 1px solid var(--card-border);
-  border-radius: 12px;
+  border-radius: var(--r-card);
   padding: 12px 14px;
   cursor: pointer;
 }
@@ -264,6 +273,8 @@ html, body {
   border-radius: 20px 20px 0 0;
   padding: 18px 18px calc(24px + env(safe-area-inset-bottom)) 18px;
   animation: sheet-up 0.22s ease;
+  backdrop-filter: var(--card-blur);
+  -webkit-backdrop-filter: var(--card-blur);
 }
 @keyframes sheet-up {
   from { transform: translateY(24px); opacity: 0.5; }
@@ -291,7 +302,9 @@ html, body {
 .alloc-row { display: flex; justify-content: space-between; background: var(--card); border: 1px solid var(--card-border); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
 .alloc-total { font-weight: 700; background: var(--accent-soft); color: var(--accent); border: none; }
 
-.form-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); }
+.form-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--r-card); padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);   backdrop-filter: var(--card-blur);
+  -webkit-backdrop-filter: var(--card-blur);
+}
 
 .chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 6px 6px 6px 12px; font-size: 13px; }
@@ -405,10 +418,12 @@ input[type="time"] { font-family: inherit; }
 .goal-card {
   background: var(--card);
   border: 1px solid var(--card-border);
-  border-radius: 14px;
+  border-radius: var(--r-card);
   padding: 14px;
   box-shadow: var(--shadow);
   cursor: pointer;
+  backdrop-filter: var(--card-blur);
+  -webkit-backdrop-filter: var(--card-blur);
 }
 .goal-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
 .goal-name { font-size: 15px; font-weight: 700; }
@@ -547,3 +562,16 @@ html[data-theme="mono"] { --bg: #151515; --card: #202020; --card-border: rgba(25
 .tp-tile-bar { height: 6px; border-radius: 3px; margin-top: 4px; }
 .tp-name { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px 10px; font-size: 13px; font-weight: 700; }
 .tp-check { color: var(--accent); font-size: 13px; }
+
+
+/* ---- v8: スタイルテーマ(色だけでなくフォント・角丸・質感まで変える) ---- */
+
+html[data-theme="flstudio"] { --bg: #232528; --card: #2E3033; --card-border: rgba(255,255,255,0.14); --text: #DCDCDC; --text-dim: rgba(220,220,220,0.65); --text-faint: rgba(220,220,220,0.4); --accent: #FF8C1A; --accent-soft: rgba(255,140,26,0.18); --teal: #8AC249; --blue: #4A90D9; --red: #E5484D; --nav-bg: rgba(28,29,31,0.95); --hero-grad: linear-gradient(180deg, #3A3C40 0%, #26272A 100%); --hero-accent: #FFB35C; --shadow: 0 4px 10px rgba(0,0,0,0.4); --font: Arial, "Hiragino Sans", "Noto Sans JP", sans-serif; --r-hero: 6px; --r-card: 6px; --r-btn: 4px; --card-blur: none; --bg-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 4px); }
+html[data-theme="switch"] { --bg: #F2F2F2; --card: #FFFFFF; --card-border: rgba(20,20,20,0.08); --text: #2D2D2D; --text-dim: rgba(45,45,45,0.6); --text-faint: rgba(45,45,45,0.4); --accent: #E60012; --accent-soft: rgba(230,0,18,0.10); --teal: #0098D8; --blue: #00A6E0; --red: #E60012; --nav-bg: rgba(255,255,255,0.94); --hero-grad: linear-gradient(135deg, #E60012 0%, #B8000D 100%); --hero-accent: #FFFFFF; --shadow: 0 2px 6px rgba(20,20,20,0.08), 0 10px 24px rgba(20,20,20,0.08); --font: "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", "Hiragino Sans", sans-serif; --r-hero: 24px; --r-card: 18px; --r-btn: 999px; --card-blur: none; --bg-image: none; }
+html[data-theme="iosglass"] { --bg: #EDF1F6; --card: rgba(255,255,255,0.55); --card-border: rgba(255,255,255,0.65); --text: #16181D; --text-dim: rgba(22,24,29,0.6); --text-faint: rgba(22,24,29,0.4); --accent: #0A84FF; --accent-soft: rgba(10,132,255,0.14); --teal: #2AA5C4; --blue: #0A84FF; --red: #FF453A; --nav-bg: rgba(255,255,255,0.55); --hero-grad: linear-gradient(135deg, rgba(90,140,220,0.85) 0%, rgba(170,120,220,0.85) 100%); --hero-accent: #FFFFFF; --shadow: 0 8px 32px rgba(31,38,135,0.15); --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", sans-serif; --r-hero: 28px; --r-card: 22px; --r-btn: 16px; --card-blur: blur(18px) saturate(1.6); --bg-image: linear-gradient(160deg, #DDE8F5 0%, #F5E8EE 55%, #E4F2E8 100%); }
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="flstudio"] { --bg: #1B1C1E; --card: #26282B; --card-border: rgba(255,255,255,0.14); --text: #DCDCDC; --text-dim: rgba(220,220,220,0.65); --text-faint: rgba(220,220,220,0.4); --accent: #FF8C1A; --accent-soft: rgba(255,140,26,0.18); --teal: #8AC249; --blue: #4A90D9; --red: #E5484D; --nav-bg: rgba(18,19,21,0.95); --hero-grad: linear-gradient(180deg, #303236 0%, #1E1F22 100%); --hero-accent: #FFB35C; --shadow: 0 4px 10px rgba(0,0,0,0.4); --font: Arial, "Hiragino Sans", "Noto Sans JP", sans-serif; --r-hero: 6px; --r-card: 6px; --r-btn: 4px; --card-blur: none; --bg-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 4px); }
+  html[data-theme="switch"] { --bg: #2D2D2D; --card: #3A3A3A; --card-border: rgba(255,255,255,0.10); --text: #F2F2F2; --text-dim: rgba(242,242,242,0.62); --text-faint: rgba(242,242,242,0.4); --accent: #FF5258; --accent-soft: rgba(255,82,88,0.16); --teal: #00D4F5; --blue: #00C3E3; --red: #FF5258; --nav-bg: rgba(35,35,35,0.92); --hero-grad: linear-gradient(135deg, #E60012 0%, #8F000B 100%); --hero-accent: #FFFFFF; --shadow: 0 4px 18px rgba(0,0,0,0.35); --font: "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", "Hiragino Sans", sans-serif; --r-hero: 24px; --r-card: 18px; --r-btn: 999px; --card-blur: none; --bg-image: none; }
+  html[data-theme="iosglass"] { --bg: #0B0D12; --card: rgba(38,42,52,0.55); --card-border: rgba(255,255,255,0.18); --text: #F2F4F8; --text-dim: rgba(242,244,248,0.62); --text-faint: rgba(242,244,248,0.4); --accent: #409CFF; --accent-soft: rgba(64,156,255,0.18); --teal: #64D2FF; --blue: #409CFF; --red: #FF6961; --nav-bg: rgba(20,22,28,0.55); --hero-grad: linear-gradient(135deg, rgba(48,80,150,0.85) 0%, rgba(110,70,160,0.85) 100%); --hero-accent: #FFFFFF; --shadow: 0 8px 32px rgba(0,0,0,0.45); --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", sans-serif; --r-hero: 28px; --r-card: 22px; --r-btn: 16px; --card-blur: blur(18px) saturate(1.6); --bg-image: linear-gradient(160deg, #101828 0%, #1D1430 55%, #0E2018 100%); }
+}

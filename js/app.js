@@ -20,6 +20,10 @@ const THEMES = [
   { id: 'grape', name: 'グレープ', color: '#B79FD4', chart: '#B79FD4', bg: '#F5F2FA', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #271B40 0%, #463070 100%)', heroAccent: '#DCCFF5' },
   { id: 'indigo', name: 'インディゴ', color: '#8B8FE0', chart: '#8B8FE0', bg: '#F1F2FA', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #1B1E42 0%, #34377A 100%)', heroAccent: '#CFCFF7' },
   { id: 'mono', name: 'モノ', color: '#A8AEB8', chart: '#A8AEB8', bg: '#F4F4F5', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #1C1C1E 0%, #333336 100%)', heroAccent: '#D8DCE1' },
+,
+  { id: 'flstudio', name: 'FLスタジオ風', color: '#FF8C1A', chart: '#FF8C1A', bg: '#232528', cardBg: '#2E3033', hero: 'linear-gradient(180deg, #3A3C40 0%, #26272A 100%)', heroAccent: '#FFB35C' },
+  { id: 'switch', name: 'Switch風', color: '#E60012', chart: '#E60012', bg: '#F2F2F2', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, #E60012 0%, #B8000D 100%)', heroAccent: '#FFFFFF' },
+  { id: 'iosglass', name: 'iOSガラス風', color: '#0A84FF', chart: '#0A84FF', bg: '#EDF1F6', cardBg: '#FFFFFF', hero: 'linear-gradient(135deg, rgba(90,140,220,0.85) 0%, rgba(170,120,220,0.85) 100%)', heroAccent: '#FFFFFF' },
 ];
 
 const yen = (n) => '¥' + Math.round(n).toLocaleString('ja-JP');
